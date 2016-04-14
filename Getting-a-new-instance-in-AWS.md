@@ -66,36 +66,23 @@ mirrorlist=https://mirrors.fedoraproject.org/metalink?repo=epel-6&arch=$basearch
 failovermethod=priority
 enabled=1
 ```
+
 update your repo (could take a minute)
-
-1
-
+```
 sudo yum update
+```
 
 and install npm (will also add nodejs)
-
-1
-
+```
 sudo yum install npm
+```
 
 let’s check if it’s working:
-
-
-
-
-
-
-1
-
-
-
-
-
-
-2
-
+```
 node -v
 v0.10.12
+```
+
 
 Rails server connection refused
 
