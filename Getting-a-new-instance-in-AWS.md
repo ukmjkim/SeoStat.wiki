@@ -107,7 +107,7 @@ http://ec2-52-32-204-69.us-west-2.compute.amazonaws.com:3000/
 
 
 ### Install Postgresql
-
+```
 [ec2-user@ip-10-0-0-195 stat]$ sudo yum install postgresql-devel
 Loaded plugins: priorities, update-motd, upgrade-helper
 957 packages excluded due to repository priority protections
@@ -143,3 +143,7 @@ Using minitest 5.8.4
 [2016-04-09 16:52:45] INFO  WEBrick 1.3.1
 [2016-04-09 16:52:45] INFO  ruby 2.3.0 (2015-12-25) [x86_64-linux]
 [2016-04-09 16:52:45] INFO  WEBrick::HTTPServer#start: pid=14914 port=3000
+```
+
+
+
