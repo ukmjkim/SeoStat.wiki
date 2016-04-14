@@ -33,10 +33,10 @@ Address was ec2-xxx-xxx-xxx-xxx.us-west-2.compute.amazonaws.com
 > Install rails: `sudo gem install rails' ..... One hour later...and done.
 
 Versions:
-    `rvm -v => rvm 1.14.11 (stable) by Wayne E. Seguin <wayneeseguin@gmail.com>, Michal Papis <mpapis@gmail.com> [https://rvm.io/]`
-    `ruby -v => ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-linux]`
-    `gem -v => 1.8.24`
-    `rails -v => Rails 3.2.7`
+    ```rvm -v => rvm 1.14.11 (stable) by Wayne E. Seguin <wayneeseguin@gmail.com>, Michal Papis <mpapis@gmail.com> [https://rvm.io/]`
+    ruby -v => ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-linux]`
+    gem -v => 1.8.24`
+    ```rails -v => Rails 3.2.7`
 
 [ec2-user@ip-10-0-0-195 bin]$ ruby -v
 ruby 2.0.0p648 (2015-12-16) [x86_64-linux]
