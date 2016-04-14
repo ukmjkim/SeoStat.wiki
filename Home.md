@@ -1,4 +1,4 @@
-## # Business case:
+### Business case:
 STAT is committed to surfacing insights in our web application using the data that we collect on a daily basis. This is major objective of the STAT web application team this year.
 
 Project goal and specification:
