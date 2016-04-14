@@ -41,13 +41,17 @@ rails -v => Rails 4.2.6
 ```
 
 ### Troubleshootings
-Rails Server Error
+
+Rails Server Error: Gem needs nodejs
+```
 [ec2-user@ip-10-0-0-195 stat]$ rails s
 /home/ec2-user/.rvm/gems/ruby-2.3.0/gems/bundler-1.11.2/lib/bundler/runtime.rb:80:in `rescue in block (2 levels) in require': There was an error while trying to load the gem 'uglifier'. (Bundler::GemRequireError)
 
 http://www.spidersoft.com.au/2013/how-to-install-node-js-on-aws-ami-linux-instance/
+```
 
-How to install node.js on AWS AMI Linux instance
+
+#### How to install node.js on AWS AMI Linux instance
 
 BY ADMIN · 17 JULY 2013
 
