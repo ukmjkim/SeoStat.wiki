@@ -84,8 +84,8 @@ v0.10.12
 ```
 
 
-Rails server connection refused
-
+#### Rails server connection refused
+```
 [ec2-user@ip-10-0-0-195 stat]$ rails s -b 0.0.0.0
 => Booting WEBrick
 => Rails 4.2.6 application starting in development on http://0.0.0.0:3000
@@ -100,10 +100,13 @@ Cannot render console from 108.172.106.60! Allowed networks: 127.0.0.1, ::1, 127
 Processing by Rails::WelcomeController#index as HTML
   Rendered /home/ec2-user/.rvm/gems/ruby-2.3.0/gems/railties-4.2.6/lib/rails/templates/rails/welcome/index.html.erb (1.1ms)
 Completed 200 OK in 13ms (Views: 5.9ms | ActiveRecord: 0.0ms)
+```
 
 http://ec2-52-32-204-69.us-west-2.compute.amazonaws.com:3000/
 
-Install Postgresql
+
+
+### Install Postgresql
 
 [ec2-user@ip-10-0-0-195 stat]$ sudo yum install postgresql-devel
 Loaded plugins: priorities, update-motd, upgrade-helper
