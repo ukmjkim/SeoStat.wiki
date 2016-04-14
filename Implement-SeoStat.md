@@ -1187,11 +1187,12 @@ Use `bundle show [gemname]` to see where a bundled gem is installed.
 ```
 
 1. CHALLENGE: import file UTF-8 problem (spaced words)
-
+```
 vim +"set nobomb | set fenc=utf8 | x" filename.txt
+```
 
 2. CHALLENGE: Database table schema change
-
+```
 [ec2-user@ip-10-0-0-195 migrate]$ rake db:migrate:up VERSION=20160411200142
 (in /home/ec2-user/code/SeoStat)
 == 20160411200142 CreateRankings: migrating ===================================
@@ -1271,9 +1272,10 @@ class CreateRankings < ActiveRecord::Migration
   end
 end
 [ec2-user@ip-10-0-0-195 migrate]$
+```
 
 3. CHALLENGE: Query performance test
-
+```
 mysql> select search_date, avg(google) * avg(global_monthly_searches) / max(global_monthly_searches) as google, avg(yahoo) * avg(global_monthly_searches) / max(global_monthly_searches) as yahoo , avg(bing) * avg(global_monthly_searches) / max(global_monthly_searches) as bing
     -> from highest_ranks
     ->
@@ -1372,6 +1374,7 @@ mysql>
 mysql>
 mysql>
 mysql>
+```
 
 3. CHALLENGE: Gem roo spreadsheet
 
