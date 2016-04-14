@@ -53,30 +53,19 @@ http://www.spidersoft.com.au/2013/how-to-install-node-js-on-aws-ami-linux-instan
 
 #### How to install node.js on AWS AMI Linux instance
 
-BY ADMIN · 17 JULY 2013
-
 It’s even simpler than more tutorials are saying. After login to instance, just enable EPEL repository
-
-1
-
+```
 sudo nano /etc/yum.repos.d/epel.repo
-
+```
 change enabled to 1
-
-1
-2
-3
-4
-5
-6
-
+```
 [epel]
 name=Extra Packages for Enterprise Linux 6 - $basearch
 #baseurl=http://download.fedoraproject.org/pub/epel/6/$basearch
 mirrorlist=https://mirrors.fedoraproject.org/metalink?repo=epel-6&arch=$basearch
 failovermethod=priority
 enabled=1
-
+```
 update your repo (could take a minute)
 
 1
