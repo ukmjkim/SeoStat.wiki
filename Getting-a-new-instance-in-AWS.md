@@ -23,7 +23,7 @@ Address was ec2-xxx-xxx-xxx-xxx.us-west-2.compute.amazonaws.com
 - I added gcc,g++, and svn for a more flexible environment.
 
 - Install RVM and latest stable Ruby: curl -L https://get.rvm.io | bash -s stable --ruby
-- RVM Homepage
+> [RVM Homepage](https://rvm.io/rvm/install), You must go to this site and get the public key
 
 - 
 sudo yum -y install make gcc ruby-devel
