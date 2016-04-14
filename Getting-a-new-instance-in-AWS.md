@@ -1,4 +1,5 @@
 ### Installing Rails on free Amazon EC2 Micro
+I referred to Mark Dunne installation guide
 
 This is how I setup and ran Rails on Amazon's free EC2 instance.
 
