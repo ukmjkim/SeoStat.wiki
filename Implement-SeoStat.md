@@ -1,10 +1,14 @@
 http://guides.rubyonrails.org/getting_started.html
+
 0. Create a new application
+```
 [ec2-user@ip-10-0-0-195 ranking]$ ls
 ranking
 [ec2-user@ip-10-0-0-195 ranking]$ rails new ranking
+```
 
 1. Create a new resource
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat config/routes.rb
 Rails.application.routes.draw do
   get 'welcome/index'
@@ -15,8 +19,10 @@ Rails.application.routes.draw do
   resources :ranking
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
+```
 
 2. Run bin/rake to see defined routes for all standard RESTful action.
+```
 [ec2-user@ip-10-0-0-195 stat]$ rake routes
             Prefix Verb   URI Pattern                   Controller#Action
      ranking_index GET    /ranking(.:format)            ranking#index
@@ -30,28 +36,37 @@ Rails.application.routes.draw do
 [ec2-user@ip-10-0-0-195 stat]$ ls
 
     => Routing Error; initialized constant RankingController
+```
+
 
 3. Run bin/rails generate controller ranking
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
 end
 
     => Unknown action; The action ‘new’ could not be found for RankingController
+```
 
 4. add ‘new’ definition in ranking_controller.rb
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def new
     end
 end
     => Missing Template….
+```
 
 5. add ‘new’ template in views
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/views/ranking/new.html.erb
 <h1>New Ranking</h1>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 6. change the template in views accordingly
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/views/ranking/new.html.erb
 <%= form_for :ranking do |f| %>
 <p>
@@ -68,8 +83,10 @@ end
 </p>
 <% end %>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 7. change form tag target with url option
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rake routes
 Running via Spring preloader in process 16624
             Prefix Verb   URI Pattern                   Controller#Action
@@ -101,8 +118,10 @@ Running via Spring preloader in process 16624
 [ec2-user@ip-10-0-0-195 stat]$
 
     => Unknown action
+```
 
 8. add ‘create’ definition in ranking_controller.rb
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def new
@@ -115,8 +134,10 @@ end
 [ec2-user@ip-10-0-0-195 stat]$
 
 {"title"=>"First ranking!", "text"=>"This is my first ranking."}
+```
 
 9. generate model
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rails generate model Ranking title:string text:text
 Running via Spring preloader in process 16858
       invoke  active_record
@@ -154,8 +175,10 @@ class CreateRankings < ActiveRecord::Migration
   end
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 10. migrate database table
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rake db:migrate
 Running via Spring preloader in process 16871
 == 20160410024005 CreateRankings: migrating ===================================
@@ -165,8 +188,10 @@ Running via Spring preloader in process 16871
 [ec2-user@ip-10-0-0-195 stat]$
 
 Because you're working in the development environment by default, this command will apply to the database defined in the development section of your config/database.yml file. If you would like to execute migrations in another environment, for instance in production, you must explicitly pass it when invoking the command: bin/rake db:migrate RAILS_ENV=production.
+```
 
 11. migrate database table
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def new
@@ -181,8 +206,10 @@ end
 [ec2-user@ip-10-0-0-195 stat]$
 
     => Forbidden Attribute Error
+```
 
 11. apply strong parameters for secure application
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def new
@@ -215,8 +242,10 @@ end
 [ec2-user@ip-10-0-0-195 stat]$
 
     => Unknown action
+```
 
 12. apply strong parameters for secure application
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def new
@@ -238,8 +267,10 @@ def ranking_params
 end
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 13. add ‘show’ in the controller and create a view file
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat  app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def show
@@ -273,9 +304,10 @@ end
   <%= @ranking.text %>
 </p>
 [ec2-user@ip-10-0-0-195 stat]$
-
+```
 
 14. add ‘index’ in the controller and create a view file
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat  app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def index
@@ -315,16 +347,20 @@ end
   <% end %>
 </table>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 15. add some validation
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/models/ranking.rb
 class Ranking < ActiveRecord::Base
     validates :title, presence: true,
 length: { minimum: 5 }
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 15. error handling
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def index
@@ -386,8 +422,10 @@ prohibited this ranking from being saved:
 </p>
 <% end %>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 16. update Rankings
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def index
@@ -502,8 +540,10 @@ def ranking_params
 end
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 17. using partials to clean up duplication in views
+```
 [ec2-user@ip-10-0-0-195 stat]$ diff app/views/ranking/new.html.erb app/views/ranking/edit.html.erb
 1c1
 < <%= form_for :ranking, url: ranking_index_path do |f| %>
@@ -550,8 +590,10 @@ end
 
 <% end %>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 18. destroy ranking
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rake routes
 Running via Spring preloader in process 22018
             Prefix Verb   URI Pattern                   Controller#Action
@@ -580,8 +622,10 @@ def ranking_params
 end
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 19. destroy ranking
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/controllers/ranking_controller.rb
 class RankingController < ApplicationController
     def index
@@ -655,8 +699,10 @@ data: { confirm: 'Are you sure?' } %></td>
   <% end %>
 </table>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 21. generate a model for Comments
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rails generate model Comment commenter:string body:text ranking:references
 Running via Spring preloader in process 23311
       invoke  active_record
@@ -715,8 +761,10 @@ Rails.application.routes.draw do
   end
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
+```
 
 22. generate a controller for Comments
+```
 [ec2-user@ip-10-0-0-195 stat]$ bin/rails generate controller Comments
 Running via Spring preloader in process 23387
       create  app/controllers/comments_controller.rb
@@ -823,8 +871,10 @@ end
 <%= link_to 'Edit', edit_ranking_path(@ranking) %> |
 <%= link_to 'Back', ranking_index_path %>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 22. refactoring - make a comment partial to extract showing all the comments
+```
 [ec2-user@ip-10-0-0-195 stat]$ vi app/views/comments/_comment.html.erb
 [ec2-user@ip-10-0-0-195 stat]$ vi app/views/ranking/show.html.erb
 [ec2-user@ip-10-0-0-195 stat]$ cat app/views/comments/_comment.html.erb
@@ -904,8 +954,10 @@ end
 <%= link_to 'Edit', edit_ranking_path(@ranking) %> |
 <%= link_to 'Back', ranking_index_path %>
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 23. deleting comments
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/views/comments/_comment.html.erb
 <p>
   <strong>Commenter:</strong>
@@ -942,8 +994,10 @@ class CommentsController < ApplicationController
         end
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 24. deleting associated objects
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat app/models/ranking.rb
 class Ranking < ActiveRecord::Base
     has_many :comments, dependent: :destroy
@@ -951,8 +1005,10 @@ class Ranking < ActiveRecord::Base
 length: { minimum: 5 }
 end
 [ec2-user@ip-10-0-0-195 stat]$
+```
 
 25. Security - basic authentication
+```
 [ec2-user@ip-10-0-0-195 stat]$ cat  app/controllers/comments_controller.rb
 class CommentsController < ApplicationController
     http_basic_authenticate_with name: "mjkim", password: "1234",
@@ -1057,9 +1113,10 @@ end
 -- create_table(:rankings)
 rake aborted!
 StandardError: An error has occurred, this migration was canceled:
+```
 
 Pagination
-
+```
 [ec2-user@ip-10-0-0-195 SeoStat]$ vi Gemfile
 [ec2-user@ip-10-0-0-195 SeoStat]$ bundle install
 Fetching gem metadata from https://rubygems.org/...........
@@ -1127,6 +1184,7 @@ Using turbolinks 2.5.3
 Bundle complete! 14 Gemfile dependencies, 58 gems now installed.
 Use `bundle show [gemname]` to see where a bundled gem is installed.
 [ec2-user@ip-10-0-0-195 SeoStat]$
+```
 
 1. CHALLENGE: import file UTF-8 problem (spaced words)
 
