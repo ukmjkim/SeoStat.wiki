@@ -26,11 +26,11 @@ Address was ec2-xxx-xxx-xxx-xxx.us-west-2.compute.amazonaws.com
 - Install RVM and latest stable Ruby: curl -L https://get.rvm.io | bash -s stable --ruby
 > [RVM Homepage](https://rvm.io/rvm/install), You must go to this site and get the public key
 
+- install ruby devel
 > sudo yum -y install make gcc ruby-devel
 
-> Install rails: `sudo gem install rails'
-
-> One hour later...and done.
+- install rails
+> Install rails: `sudo gem install rails' ..... One hour later...and done.
 
 Versions:
 rvm -v => rvm 1.14.11 (stable) by Wayne E. Seguin <wayneeseguin@gmail.com>, Michal Papis <mpapis@gmail.com> [https://rvm.io/]
