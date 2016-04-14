@@ -3,7 +3,7 @@
 This is how I setup and ran Rails on Amazon's free EC2 instance.
 
 - I signed up here: [Amazon Elastic Compute Cloud (EC2)](http://aws.amazon.com/free/)
-* FYI, requires credit card.
+> FYI, requires credit card.
 
 - I created a new instance and chose the default Amazon Machine Image (AMI) which ran Linux x86_64.
 The RSA login key was generated and downloaded to my local machine.
