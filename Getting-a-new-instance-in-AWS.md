@@ -27,7 +27,9 @@ Address was ec2-xxx-xxx-xxx-xxx.us-west-2.compute.amazonaws.com
 > [RVM Homepage](https://rvm.io/rvm/install), You must go to this site and get the public key
 
 > sudo yum -y install make gcc ruby-devel
+
 > Install rails: `sudo gem install rails'
+
 > One hour later...and done.
 
 Versions:
