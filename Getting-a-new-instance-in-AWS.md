@@ -35,20 +35,12 @@ Address was ec2-xxx-xxx-xxx-xxx.us-west-2.compute.amazonaws.com
 Versions:
 ```
 rvm -v => rvm 1.14.11 (stable)
-ruby -v => ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-linux]
-gem -v => 1.8.24
-rails -v => Rails 3.2.7
+ruby -v => ruby 2.0.0p648
+gem -v => 2.6.3
+rails -v => Rails 4.2.6
 ```
 
-
-[ec2-user@ip-10-0-0-195 bin]$ ruby -v
-ruby 2.0.0p648 (2015-12-16) [x86_64-linux]
-[ec2-user@ip-10-0-0-195 bin]$ gem -v
-2.6.3
-[ec2-user@ip-10-0-0-195 bin]$ rails -v
-Rails 4.2.6
-[ec2-user@ip-10-0-0-195 bin]$
-
+### Troubleshootings
 Rails Server Error
 [ec2-user@ip-10-0-0-195 stat]$ rails s
 /home/ec2-user/.rvm/gems/ruby-2.3.0/gems/bundler-1.11.2/lib/bundler/runtime.rb:80:in `rescue in block (2 levels) in require': There was an error while trying to load the gem 'uglifier'. (Bundler::GemRequireError)
